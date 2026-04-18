@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+   <link rel="icon" href="favicon.ico">
+    <title>Jogo da Velha</title>
+</head>
+<body>
+
+    <h1>Jogo da Velha</h1>
+
+    
+          
+      
+    
+        <div id="game-board">
+    
+            <div class="area" id="1"></div>
+            <div class="area" id="2"></div>
+            <div class="area" id="3"></div>
+            <div class="area" id="4"></div>
+            <div class="area" id="5"></div>
+            <div class="area" id="6"></div>
+            <div class="area" id="7"></div>
+            <div class="area" id="8"></div>
+            <div class="area" id="9"></div>
+    
+     
+    <div id="escurecer">
+
+        
+
+        <div id="mensagem-final">
+
+            <h2 id="mensagem"></h2>
+
+                <button id="reset-button" onclick="location.reload()">Reiniciar Jogo</button>
+        </div>
+
+    </div>
+
+
+
+
+    <script>
+
+        let player = 'X'; // Define o jogador atual como x - logo, x inicia a partida 
+
+
+        // essas linhas de baixo declaram constantes que 
+        // são elementos html: os quadradinhos,  o box de 
+        // mensagem e a mensagem escrita.
+
+        const quadrados = document.querySelectorAll('.area'); 
+        const mensagembox = document.getElementById('mensagem-final');
+        const escurecer = document.getElementById('escurecer'); 
+        const mensagem = document.getElementById('mensagem');
+
+        quadrados.forEach(quadrado => { // aqui adicionamos para cada quadradinho...
+            quadrado.addEventListener('click', () => { // um evento quando ele é clicado
+                if (quadrado.textContent === '') { // se o quadrado estava vazio
+                    quadrado.textContent = player; // ele recebe como texto o simbolo do jogador atual
+                    if(player =='X'){
+                        quadrado.style.color = "#140d4f";
+                    }else {
+                        quadrado.style.color = "#6b0f1a";
+                    };
+                  
+                    if(player === 'X'){ // nesse if, trocamos o jogador. Se era X, vira O, e vice-versa
+                        player = 'O';
+                    } else {
+                        player = 'X';
+                    };
+                };
+
+                verificarVitoria(); // chamamos a função verificarVitoria a cada jogada para ver se alguém já ganhou o jogo
+                checagemFinal(); //chamamos também checagemFinal, que mostrará uma mensagem de empate caso ninguém tenha vencido
+                verificarVitoria(); // chamamos a função verificarVitoria a cada jogada para ver se alguém já ganhou o jogo
+            });
+        });
+
+
+        function verificarVitoria() { // declaramos a função de verificar vitória
+            // fazemos um if com todos os possíveis casos de vitória
+            
+            if((quadrados[0].textContent == quadrados[1].textContent &&
+           quadrados[1].textContent == quadrados[2].textContent && 
+           quadrados[0].textContent != '') || 
+          
+           (quadrados[3].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[5].textContent && 
+           quadrados[3].textContent != '') || 
+
+           (quadrados[6].textContent == quadrados[7].textContent &&
+           quadrados[7].textContent == quadrados[8].textContent && 
+           quadrados[6].textContent != '') || 
+
+             (quadrados[0].textContent == quadrados[3].textContent &&
+           quadrados[3].textContent == quadrados[6].textContent && 
+           quadrados[0].textContent != '') || 
+       
+
+             (quadrados[1].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[7].textContent && 
+           quadrados[1].textContent != '') || 
+       
+
+             (quadrados[2].textContent == quadrados[5].textContent &&
+           quadrados[5].textContent == quadrados[8].textContent && 
+           quadrados[2].textContent != '') || 
+       
+
+             (quadrados[0].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[8].textContent && 
+           quadrados[0].textContent != '') || 
+       
+
+             (quadrados[2].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[6].textContent && 
+           quadrados[2].textContent != '')  ){
+
+
+            // se há um caso de vitória, verificamos quem é  vencedor
+
+            if(player === 'X'){ // assim, fazemos um if para ver quem é o jogador atual. 
+            // Se for X, o vencedor é O, e vice-versa, já que a troca de jogador acontece depois da jogada.
+
+               
+            escurecer.style.display = 'flex'; // escurecemos o fundo...
+            mensagembox.style.display = 'flex';
+            mensagem.textContent = 'O jogador O venceu!';
+
+
+            } else {
+
+                   
+            escurecer.style.display = 'flex'; // escurecemos o fundo...
+            mensagembox.style.display = 'flex'; // Mostramos a div da mensagem...
+            mensagem.textContent = 'O jogador X venceu!'; // E preenchemos o h2 de mensagem com um texto informando a vitória
+
+            };
+
+
+
+
+        }
+
+    }
+
+    function checagemFinal() { // essa função verifica se todos os quadradinhos já estão preenchidos
+
+
+        let cheio = true; // declaramos cheio como true
+        quadrados.forEach(quadrado => { // verificamos cada quadradinho
+            if(quadrado.textContent === ''){
+                cheio = false; // se um deles estiver vazio, cheio será false.
+            };
+
+        });
+
+
+         if(cheio == true){ // se verificou todos os quadradinhos e nenhum está vazio / cheio = true...
+            escurecer.style.display = 'flex'; // escurecemos o fundo...
+            mensagembox.style.display = 'flex'; // mostramos mensagem de empate
+            mensagem.textContent = 'Deu velha!';
+         };
+    };
+
+
+
+    </script>
+    
+</body>
+</html>
