@@ -36,7 +36,7 @@
 
             <h2 id="mensagem"></h2>
 
-                <button id="reset-button" onclick="location.reload()">Reiniciar Jogo</button>
+                <button id="reset-button" onclick="location.reload()">Jogar Novamente</button>
         </div>
 
     </div>
@@ -85,7 +85,7 @@
 
                 verificarVitoria(); // chamamos a função verificarVitoria a cada jogada para ver se alguém já ganhou o jogo
                 checagemFinal(); //chamamos também checagemFinal, que mostrará uma mensagem de empate caso ninguém tenha vencido
-                verificarVitoria(); // chamamos a função verificarVitoria a cada jogada para ver se alguém já ganhou o jogo
+             
             });
         });
 
@@ -301,21 +301,24 @@
 
     function checagemFinal() { // essa função verifica se todos os quadradinhos já estão preenchidos
 
+       
 
-        let cheio = true; // declaramos cheio como true
-        quadrados.forEach(quadrado => { // verificamos cada quadradinho
-            if(quadrado.textContent === ''){
-                cheio = false; // se um deles estiver vazio, cheio será false.
+            let cheio = true; // declaramos cheio como true
+            quadrados.forEach(quadrado => { // verificamos cada quadradinho
+                if(quadrado.textContent === ''){
+                    cheio = false; // se um deles estiver vazio, cheio será false.
+                };
+
+            });
+
+
+            if(cheio == true && jogoAcabou == false){ // se verificou todos os quadradinhos e nenhum está vazio / cheio = true...
+                escurecer.style.display = 'flex'; // escurecemos o fundo...
+                mensagembox.style.display = 'flex'; // mostramos mensagem de empate
+                mensagem.textContent = 'Deu velha!';
             };
-
-        });
-
-
-         if(cheio == true){ // se verificou todos os quadradinhos e nenhum está vazio / cheio = true...
-            escurecer.style.display = 'flex'; // escurecemos o fundo...
-            mensagembox.style.display = 'flex'; // mostramos mensagem de empate
-            mensagem.textContent = 'Deu velha!';
-         };
+       
+        
     };
 
 
