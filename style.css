@@ -107,6 +107,17 @@ h1 {
     background-color: rgba(72, 72, 72, 0.122);
 }
 
+#linha-vitoria {
+  position: absolute;
+  height: 6px;
+  background: #000000;
+  transform-origin: left;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease;
+  z-index: 10;
+  filter: blur(0.3px);
+}
 
 
 #mensagem-final {

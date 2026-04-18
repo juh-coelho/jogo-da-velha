@@ -16,7 +16,7 @@
       
     
         <div id="game-board">
-    
+    <div id="linha-vitoria"></div>
             <div class="area" id="1"></div>
             <div class="area" id="2"></div>
             <div class="area" id="3"></div>
@@ -57,6 +57,10 @@
         const mensagembox = document.getElementById('mensagem-final');
         const escurecer = document.getElementById('escurecer'); 
         const mensagem = document.getElementById('mensagem');
+        const linha = document.getElementById("linha-vitoria");
+
+
+        
 
         quadrados.forEach(quadrado => { // aqui adicionamos para cada quadradinho...
             quadrado.addEventListener('click', () => { // um evento quando ele é clicado
@@ -127,27 +131,166 @@
             if(player === 'X'){ // assim, fazemos um if para ver quem é o jogador atual. 
             // Se for X, o vencedor é O, e vice-versa, já que a troca de jogador acontece depois da jogada.
 
-               
-            escurecer.style.display = 'flex'; // escurecemos o fundo...
-            mensagembox.style.display = 'flex';
-            mensagem.textContent = 'O jogador O venceu!';
+               desenharLinha(); 
 
+               setTimeout(() => {
+                    escurecer.style.display = 'flex'; // escurecemos o fundo...
+                    mensagembox.style.display = 'flex';
+                    
+                                mensagem.textContent = 'O jogador O venceu!';
+                    }, 1000);
+                            
+         
 
             } else {
 
-                   
-            escurecer.style.display = 'flex'; // escurecemos o fundo...
-            mensagembox.style.display = 'flex'; // Mostramos a div da mensagem...
-            mensagem.textContent = 'O jogador X venceu!'; // E preenchemos o h2 de mensagem com um texto informando a vitória
+            desenharLinha(); 
 
+
+             setTimeout(() => {
+                            
+                        escurecer.style.display = 'flex'; // escurecemos o fundo...
+                        mensagembox.style.display = 'flex'; // Mostramos a div da mensagem...
+                        mensagem.textContent = 'O jogador X venceu!'; // E preenchemos o h2 de mensagem com um texto informando a vitória
+                    }, 1000);
+                          
             };
 
+        };
+
+    };
 
 
 
-        }
+    
+        function desenharLinha() { // essa funcao faz a linha aparecer quando alguem ganha, riscando sobre os 3 simbolos consecutivos.
+         
+            
+            if(quadrados[0].textContent == quadrados[1].textContent &&
+           quadrados[1].textContent == quadrados[2].textContent && 
+           quadrados[0].textContent != '') {
 
-    }
+            
+              linha.style.top = "16%";
+              linha.style.left = "0";
+              linha.style.width = "100%";
+
+              linha.style.transform = "rotate(0deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(0deg) scaleX(1)";
+                }, 5);
+                
+           } else if(quadrados[3].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[5].textContent && 
+           quadrados[3].textContent != ''){
+
+
+              linha.style.top = "48%";
+              linha.style.left = "0";
+              linha.style.width = "100%";
+
+              linha.style.transform = "rotate(0deg) scaleX(0)";
+
+              setTimeout(() => {
+                linha.style.transform = "rotate(0deg) scaleX(1)";
+                }, 5);
+
+           } else if (quadrados[6].textContent == quadrados[7].textContent &&
+           quadrados[7].textContent == quadrados[8].textContent && 
+           quadrados[6].textContent != ''){
+
+            
+
+
+              linha.style.top = "82%";
+              linha.style.left = "0";
+              linha.style.width = "100%";
+              linha.style.transform = "rotate(0deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(0deg) scaleX(1)";
+                }, 5);
+
+           
+           } else if (quadrados[0].textContent == quadrados[3].textContent &&
+           quadrados[3].textContent == quadrados[6].textContent && 
+           quadrados[0].textContent != ''){
+
+             
+
+
+              linha.style.top = "0%";
+              linha.style.left = "16%";
+              linha.style.width = "100%";
+                linha.style.transform = "rotate(90deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(90deg) scaleX(1)";
+                }, 5);
+
+           } else if (quadrados[1].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[7].textContent && 
+           quadrados[1].textContent != ''){
+
+           
+
+              linha.style.top = "0%";
+              linha.style.left = "50%";
+              linha.style.width = "100%";
+                linha.style.transform = "rotate(90deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(90deg) scaleX(1)";
+                }, 5);
+
+           } else if (quadrados[2].textContent == quadrados[5].textContent &&
+           quadrados[5].textContent == quadrados[8].textContent && 
+           quadrados[2].textContent != ''){
+
+            
+
+              linha.style.top = "0%";
+              linha.style.left = "84%";
+              linha.style.width = "100%";
+             linha.style.transform = "rotate(90deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(90deg) scaleX(1)";
+                }, 5);
+
+           } else if (quadrados[0].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[8].textContent && 
+           quadrados[0].textContent != ''){
+
+            
+
+              linha.style.top = "0%";
+              linha.style.left = "0";
+              linha.style.width = "140%";
+              linha.style.transform = "rotate(45deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(45deg) scaleX(1)";
+                }, 5);
+
+           } else if (quadrados[2].textContent == quadrados[4].textContent &&
+           quadrados[4].textContent == quadrados[6].textContent && 
+           quadrados[2].textContent != ''){
+
+
+
+              linha.style.bottom = "0%";
+              linha.style.left = "0%";
+              linha.style.width = "140%";
+                linha.style.transform = "rotate(-45deg) scaleX(0)";
+
+            setTimeout(() => {
+                linha.style.transform = "rotate(-45deg) scaleX(1)";
+                }, 5);
+
+           };
+        };
 
     function checagemFinal() { // essa função verifica se todos os quadradinhos já estão preenchidos
 
@@ -169,6 +312,8 @@
     };
 
 
+
+       
 
     </script>
     
