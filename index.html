@@ -47,6 +47,7 @@
     <script>
 
         let player = 'X'; // Define o jogador atual como x - logo, x inicia a partida 
+        let jogoAcabou = false; // essa variável é para impedir que o jogo continue depois de alguém vencer, ou seja, depois de mostrar a mensagem de vitória, não é mais possível clicar nos quadrados e jogar.
 
 
         // essas linhas de baixo declaram constantes que 
@@ -59,11 +60,14 @@
         const mensagem = document.getElementById('mensagem');
         const linha = document.getElementById("linha-vitoria");
 
+        
 
         
 
         quadrados.forEach(quadrado => { // aqui adicionamos para cada quadradinho...
             quadrado.addEventListener('click', () => { // um evento quando ele é clicado
+
+                if (jogoAcabou) return; // se o jogo já acabou, não faz nada quando clicar nos quadrados
                 if (quadrado.textContent === '') { // se o quadrado estava vazio
                     quadrado.textContent = player; // ele recebe como texto o simbolo do jogador atual
                     if(player =='X'){
@@ -131,6 +135,7 @@
             if(player === 'X'){ // assim, fazemos um if para ver quem é o jogador atual. 
             // Se for X, o vencedor é O, e vice-versa, já que a troca de jogador acontece depois da jogada.
 
+               jogoAcabou = true; // aqui, definimos jogoAcabou como true, para impedir que o jogo continue depois de alguem ganhar
                desenharLinha(); 
 
                setTimeout(() => {
@@ -143,6 +148,8 @@
          
 
             } else {
+
+            jogoAcabou = true;
 
             desenharLinha(); 
 
